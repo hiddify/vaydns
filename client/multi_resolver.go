@@ -541,7 +541,7 @@ func (mr *MultiResolver) SetWriteDeadline(t time.Time) error {
 	return last
 }
 
-// getResolverConnection creates the underlying transport net.PacketConn for r.
+// GetResolverConnection creates the underlying transport net.PacketConn for r.
 func GetResolverConnection(r Resolver, queueSize int, overflowMode turbotunnel.QueueOverflowMode) (net.PacketConn, net.Addr, error) {
 	switch r.ResolverType {
 	case ResolverTypeUDP:
@@ -569,6 +569,7 @@ func GetResolverConnection(r Resolver, queueSize int, overflowMode turbotunnel.Q
 		if err != nil {
 			return nil, nil, err
 		}
+		conn.ReuseSockets.Store(r.UDPReuseSockets)
 		return conn, addr, nil
 
 	case ResolverTypeDOH:
