@@ -39,7 +39,9 @@ import (
 
 // Default timeouts for VayDNS mode.
 const (
-	DefaultIdleTimeout          = 10 * time.Second
+	// upstream's 10s closes the session with a server older than 0.2.7, which
+	// pings every 10s; a server from 0.2.7 on wants the 2s keepalive
+	DefaultIdleTimeout          = 60 * time.Second
 	DefaultKeepAlive            = 2 * time.Second
 	DefaultOpenStreamTimeout    = 10 * time.Second
 	DefaultReconnectDelay       = 1 * time.Second
@@ -193,7 +195,7 @@ type Tunnel struct {
 	TunnelServer TunnelServer
 
 	// Session configuration. Zero values use defaults.
-	IdleTimeout          time.Duration                 // default: 10s (2m with DnsttCompat)
+	IdleTimeout          time.Duration                 // default: 60s (2m with DnsttCompat)
 	KeepAlive            time.Duration                 // default: 2s (10s with DnsttCompat)
 	OpenStreamTimeout    time.Duration                 // default: 10s
 	MaxStreams           int                           // default: 0 (0 = unlimited)
