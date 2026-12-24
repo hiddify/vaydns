@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/hiddify/vaydns/compare/v0.3.0...v0.3.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **client:** keep the 60s idle timeout, for servers older than 0.2.7 ([c80d1a8](https://github.com/hiddify/vaydns/commit/c80d1a817d1ac730798492e3fe8bf320edf88988))
+
 ## [0.3.0](https://github.com/hiddify/vaydns/compare/v0.2.8...v0.3.0) (2026-11-03)
 
 
